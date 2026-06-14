@@ -50,6 +50,7 @@ class RenderRequest:
     template: Optional[str] = None
     data: Optional[dict] = None
     options: RenderOptions = field(default_factory=RenderOptions)
+    filename: Optional[str] = None
 
 
 @dataclass
@@ -125,6 +126,8 @@ class DocRendersClient:
             payload["template"] = req.template
         if req.data:
             payload["data"] = req.data
+        if req.filename:
+            payload["filename"] = req.filename
         opts = req.options.to_dict()
         if opts:
             payload["options"] = opts

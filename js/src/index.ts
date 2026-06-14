@@ -15,6 +15,7 @@ export interface RenderRequest {
   options?: RenderOptions;
   template?: string;
   data?: Record<string, unknown>;
+  filename?: string;
 }
 
 export interface RenderFileRequest {
@@ -119,6 +120,7 @@ export class DocRendersClient {
     if (!res.ok) await this.handleError(res);
     return res.json() as Promise<UsageResult>;
   }
+
 }
 
 function buildFormData(req: RenderFileRequest, output: string): FormData {
